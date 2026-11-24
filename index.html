@@ -413,6 +413,18 @@
   /* ===== Color: Deepest Indigo (#15132F) for header, footer, headings, buttons and pop-up headers ===== */
   :root { --navy: #15132F; }
   .hero.hero-centered, .site-footer, .modal-head { background: #15132F; }
+
+  .modal-lead { margin: 0 0 24px; padding-left: 14px; border-left: 3px solid var(--gold-bright); font-size: 0.98rem; line-height: 1.55; color: var(--navy); }
+  .result-box { margin-top: 24px; background: var(--tint); border-left: 3px solid var(--gold-bright); padding: 14px 16px; font-size: 0.92rem; line-height: 1.5; color: var(--navy); }
+  .result-box span { display: block; font-size: 0.68rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gold); margin-bottom: 4px; }
+  .facts { margin: 0 0 28px; }
+  .fact { display: grid; grid-template-columns: 120px 1fr; gap: 16px; padding: 11px 0; border-bottom: 1px solid var(--hairline); }
+  .fact:first-child { border-top: 1px solid var(--hairline); }
+  .fact dt { margin: 0; font-size: 0.72rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); padding-top: 2px; }
+  .fact dd { margin: 0; font-size: 0.92rem; line-height: 1.5; color: var(--navy); }
+  @media (max-width: 520px) { .fact { grid-template-columns: 1fr; gap: 2px; } }
+
+  @media (min-width: 901px) { .cert-secondary-row .cert-secondary:last-child:nth-child(3n+1) { grid-column: span 3; } }
 </style>
 </head>
 <body>
@@ -705,14 +717,9 @@
         <p>Each Monday, reads a budget tracking spreadsheet, flags any line that is over or under forecast by a set threshold, and posts a three-point summary to Slack.</p>
       </div>
       <div class="next-card">
-        <span class="status-pill">Scoped</span>
+        <span class="status-pill">In progress</span>
         <h3>Hiring Talent Acquisition AI Tracker</h3>
-        <p>Reads recruiter and candidate emails against the calendar, summarizes where each person stands in the process, and flags anyone who has waited too long for a reply.</p>
-      </div>
-      <div class="next-card">
-        <span class="status-pill idea">Idea</span>
-        <h3>Weekly Folder Audit Task</h3>
-        <p>A scheduled task that checks the ai-builder folder against the naming rules in its README and lists anything out of place, without moving or deleting a file.</p>
+        <p>Tracks where each person stands in a hiring process and flags anyone who has waited too long for a reply. Applicant side: built and in testing, tracking my applications and reviewing them every Monday. Recruiter side: still scoped.</p>
       </div>
     </div>
   </div>
@@ -736,6 +743,7 @@
     </div>
     <p class="tools-label">Certifications</p>
     <div class="cert-secondary-row" style="margin-bottom:0;">
+      <div class="cert-secondary"><p class="cert-name">AI Builder Program <span class="cert-level">Level 2 · Build Complex Agentic Workflows</span></p><p class="cert-issuer">Leland · 2026</p></div>
       <div class="cert-secondary"><p class="cert-name">AI Builder Program <span class="cert-level">Level 1 · AI Foundations</span></p><p class="cert-issuer">Leland · 2026</p></div>
       <div class="cert-secondary"><p class="cert-name">Microsoft Power BI Desktop for Business Intelligence</p><p class="cert-issuer">Udemy · 2025</p></div>
       <div class="cert-secondary"><p class="cert-name">Postman and API Automated Testing</p><p class="cert-issuer">Udemy · 2024</p></div>
@@ -791,6 +799,9 @@
       </div>
     </div>`).join('') + '</div>';
 
+  const lead = (t) => `<p class="modal-lead">${t}</p>`;
+  const result = (t) => `<div class="result-box"><span>Result</span>${t}</div>`;
+  const facts = (rows) => '<dl class="facts">' + rows.map(r => `<div class="fact"><dt>${r[0]}</dt><dd>${r[1]}</dd></div>`).join('') + '</dl>';
   const doc = (label, inner) => `<div class="doc-section"><p class="doc-label">${label}</p>${inner}</div>`;
   const plain = (items) => '<ul class="plain-list">' + items.map(i => `<li>${i}</li>`).join('') + '</ul>';
   const prompts = (items) => '<ul class="prompt-list">' + items.map(i => `<li>${i}</li>`).join('') + '</ul>';
@@ -800,176 +811,90 @@
 
   const projects = [
     {
-      kicker: 'Design', title: 'Design System Skill',
-      desc: 'A reusable skill that encodes a complete visual standard, so every build can share one look.',
-      built: steps([
-        { title: 'Found a reference site', desc: 'Chose a Business Analyst portfolio page whose calm, document-style look suited my goals.' },
-        { title: 'Extracted the real styles in the browser', desc: 'Read the live page\'s computed styles to capture exact colors, type, and layout rather than estimating from a screenshot.' },
-        { title: 'Packaged it with /skill-creator', desc: 'Turned the extracted system into a permanent, reusable skill.' },
-        { title: 'Applied it everywhere', desc: 'Running /haileydo-design now styles any build, including my original portfolio and the college analysis deck.' }
-      ]),
-      docs: doc('Color Palette', '<div class="swatch-grid">' +
-              swatch('Background', '#FFFFFF') + swatch('Primary text', '#2C2C2B') + swatch('Muted text', '#7D7A75') +
-              swatch('Divider', '#E6E5E3') + swatch('Accent', '#CB9434') + swatch('Accent pill', '#F2E3B7') + '</div>') +
-            doc('Principles', plain([
-              'System-native sans-serif type, with no decorative webfont',
-              'Thin dividers and whitespace instead of shadows or color blocks',
-              'A single gold accent used only for tags, callouts, and notes'
-            ])) +
-            doc('Vibe Words', '<div class="tag-row"><span class="vibe-tag">Minimal</span><span class="vibe-tag">Warm</span><span class="vibe-tag">Professional</span><span class="vibe-tag">Structured</span><span class="vibe-tag">Approachable</span></div>')
-    },
-    {
-      kicker: 'Website', title: 'Portfolio Website',
-      desc: 'A single-file showcase of my work. This version uses an editorial layout modeled on a cohort portfolio.',
-      built: steps([
-        { title: 'Built the original site first', desc: 'A single self-contained HTML portfolio, styled with my design skill and filled through short interview rounds about my background.' },
-        { title: 'Studied a reference layout from the cohort', desc: 'Used a cohort peer\'s portfolio as the structural model: navy hero, project stories, and education blocks.' },
-        { title: 'Pulled content from my own sources', desc: 'Reused my resume details, project write-ups, and the BA structure from my ba-artifact skill instead of writing new claims.' },
-        { title: 'Kept the original untouched', desc: 'Built this version as a separate file in its own folder so the live portfolio was never modified.' }
-      ]),
-      docs: doc('Techniques Used', plain([
-              'Single self-contained HTML file with inline CSS and JavaScript and no build step',
-              'Interview-first content gathering, so the site carries real details rather than placeholders',
-              'One modal pattern shared by every project card, driven by a single data array',
-              'Versioned files, with earlier versions archived instead of overwritten',
-              'Reduced-motion support for the animated hero background'
-            ])) +
-            doc('Key Prompts', prompts([
-              '"Build me a complete portfolio website as a single self-contained HTML file. Interview me about any information you don\'t have before building."',
-              '"Create a new separate portfolio website using this reference layout, without affecting the original portfolio build."'
-            ]))
-    },
-    {
-      kicker: 'Writing', title: 'Voice Guide Skill',
-      desc: 'A structured profile of how I write, turned into a skill any AI tool can apply.',
-      built: steps([
-        { title: 'Pulled my 40 most recent sent emails', desc: 'Used real writing samples instead of describing my style from memory.' },
-        { title: 'Analyzed tone, registers, and sentence patterns', desc: 'Looked for the patterns I actually use rather than generic writing advice.' },
-        { title: 'Produced an 8-section voice guide', desc: 'Made the analysis specific enough to apply consistently.' },
-        { title: 'Saved it as the humanize-writing skill', desc: 'Drafts on any task can now follow my voice.' }
-      ]),
-      docs: doc('The 8 Sections', plain([
-              'Core Identity', 'Registers', 'Sentence Patterns', 'Rhetorical Moves',
-              'Emotional Register', 'Do\'s and Don\'ts', 'Quick Reference', 'Calibration Tests'
-            ])) +
-            doc('Build Your Own', prompts([
-              '"Pull my 40 most recently sent emails and analyze them for tone, register, sentence patterns, and rhetorical moves. Turn what you find into a structured 8-section voice guide, then save it as a reusable writing skill."'
-            ]))
-    },
-    {
-      kicker: 'Automation', title: 'Email Manager Scheduled Task',
-      desc: 'A morning scheduled task that triages my inbox and drafts replies in my voice for review.',
-      built: steps([
-        { title: 'Connected Gmail', desc: 'Gave the skill read and draft access to my inbox.' },
-        { title: 'Wrote the triage rules', desc: 'Newsletters, notifications, and cold outreach are skipped; messages from people who matter are surfaced.' },
-        { title: 'Linked it to my voice guide', desc: 'Replies are drafted in my tone rather than generic phrasing.' },
-        { title: 'Scheduled it for every morning', desc: 'The inbox is triaged and drafts are ready before I begin the day.' }
-      ]),
-      docs: doc('Skill Rules', plain([
-              'Skip newsletters, automated notifications, passive CCs, and cold outreach',
-              'Prioritize leadership, family, close colleagues, and recruiters in an active process',
-              'Flag meeting requests for my decision; never accept or decline automatically',
-              'Save drafts for review; never send automatically'
-            ]))
+      kicker: 'Agent', title: 'Shiv: Job Search Assistant', status: 'Running',
+      desc: 'A scheduled assistant that briefs me each morning and, at 4 pm, scores new job postings against my real experience and builds tailored resumes for me to review before I apply.',
+      built: lead('Job hunting means reading dozens of postings and rewriting a resume each time. Shiv does the first pass, and I make every decision.') + steps([
+        { title: 'Connect my tools', desc: 'Gmail, Calendar and Google Drive, with a Work Hub page for results.' },
+        { title: 'Score each posting', desc: 'Plain-language rules match its keywords to my verified experience. Gaps are listed, never invented.' },
+        { title: 'Build a tailored resume', desc: 'Only for roles worth applying to, and never for one I already applied to.' },
+        { title: 'Hand me a to-do list', desc: 'A "Your list" of decisions after each run. I review and I apply.' }
+      ]) + result('Shiv drafts and scores. It never sends anything for me.'),
+      docs: facts([['Runs','Morning briefing daily, job run at 4 pm'], ['Reads','Job postings, Gmail, Calendar, my experience notes'], ['Produces','Scores, tailored resumes, a decision list'], ['Status','Running']]) + doc('Rules it follows', plain(['Matches every job keyword my real experience supports', 'Never changes the resume layout, only the text', 'Shows the apply link next to each score', 'Never sends anything on my behalf'])) + doc('Tools', '<div class="tag-row"><span class="vibe-tag">Claude scheduled tasks</span><span class="vibe-tag">Gmail</span><span class="vibe-tag">Google Drive</span><span class="vibe-tag">Google Calendar</span></div>')
     },
     {
       kicker: 'Agent', title: 'WhatsApp AI Ordering Assistant',
       desc: 'Built an AI agent in n8n that runs a restaurant\'s WhatsApp ordering line end to end, from the first message to a confirmed, logged, emailed order, checking real stock and adding tax before anything reaches the customer.',
-      built: steps([
-        { title: 'End-to-end ordering agent', desc: 'Built an AI agent in n8n that runs a restaurant\'s WhatsApp ordering line end to end, from the first message to a confirmed, logged, emailed order, checking real stock and adding tax before anything reaches the customer.' },
-        { title: 'Business rules in plain language', desc: 'Wrote the business rules in plain language instead of code: tax rate, pickup time scaled to order size, restaurant hours, when to route delivery to Uber Eats instead of handling it, and a real phone number for cancellations.' },
-        { title: 'Google Sheets for inventory, FAQ, and orders', desc: 'Connected the agent to Google Sheets for inventory, FAQ, and orders. FAQ answers get pulled live off the sheet instead of duplicated in the prompt, so an edit shows up in the next reply instead of going stale. Once an order is confirmed, the workflow updates stock one item at a time, flips anything that hits zero to out of stock, and emails the restaurant a copy so staff have a record even when nobody is watching WhatsApp.' },
-        { title: 'Model and workflow split on purpose', desc: 'Split the work between the model and the workflow on purpose. Order IDs, timestamps, and phone numbers come from the workflow itself, since an LLM is a poor source for a number that has to be exact every time. The model handles judgment calls instead, like what the customer wants and how to phrase a reply, while stock levels come from a live Google Sheets lookup, not a guess.' },
-        { title: 'Memory and message filter', desc: 'Added a LangChain agent on Google Gemini with rolling memory, so it does not ask a customer\'s name twice mid-order, plus a filter that drops photos, voice notes, and reactions before they reach the model, since the prompt has no instructions for those and would otherwise waste an API call.' }
-      ]),
-      docs: doc('Tools Used', '<div class="tag-row"><span class="vibe-tag">n8n</span><span class="vibe-tag">LangChain</span><span class="vibe-tag">Google Gemini</span><span class="vibe-tag">Google Sheets</span><span class="vibe-tag">WhatsApp</span><span class="vibe-tag">Uber Eats routing</span></div>') +
-            doc('BA View', plain([
-              '<strong>Objective:</strong> take pickup orders accurately without staff answering each message',
-              '<strong>Stakeholders:</strong> customers, restaurant staff, and the owner',
-              '<strong>Key rule:</strong> never confirm an order without checking real stock',
-              '<strong>Out of scope:</strong> cancellations and changes, which are routed to a phone number',
-              '<strong>Status:</strong> complete'
-            ]))
+      built: lead('Phone orders and repeat questions pull staff away from dine-in guests, and Uber Eats pickup costs the restaurant commission.') + steps([
+        { title: 'Take the order in WhatsApp', desc: 'A LangChain agent on Google Gemini runs the chat and remembers the customer mid-order.' },
+        { title: 'Write the rules in plain English', desc: 'Seven business rules: tax, pickup time by order size, hours, Uber Eats routing and cancellations by phone.' },
+        { title: 'Check real stock', desc: 'Google Sheets holds inventory, FAQs and orders, so answers are always live.' },
+        { title: 'Keep exact numbers in the workflow', desc: 'Order IDs, timestamps and phone numbers come from the workflow, not the model.' },
+        { title: 'Confirm and notify', desc: 'Stock updates automatically and the restaurant gets the order by email.' }
+      ]) + result('Six test orders logged, including a 21-item, $274.35 order. Pickup orders carry no Uber Eats commission.'),
+      docs: facts([['Objective','Take pickup orders accurately without staff answering each message'], ['Stakeholders','Customers, restaurant staff and the owner'], ['Key rule','Never confirm an order without checking real stock'], ['Out of scope','Cancellations and changes, routed to a phone number'], ['Status','Complete']]) + doc('Tools', '<div class="tag-row"><span class="vibe-tag">n8n</span><span class="vibe-tag">LangChain</span><span class="vibe-tag">Google Gemini</span><span class="vibe-tag">Google Sheets</span><span class="vibe-tag">WhatsApp</span><span class="vibe-tag">Uber Eats routing</span></div>')
     },
     {
-      kicker: 'Analysis', title: 'Spreadsheet Analysis',
-      desc: 'Cleaned, calculated, visualized, and surfaced insights from a dataset of 200 US universities.',
-      built: steps([
+      kicker: 'Analysis', title: 'Spreadsheet Analysis and Presentation',
+      desc: 'Cleaned, calculated, visualized, and surfaced insights from a dataset of 200 US universities, then turned it into a shareable slide deck, one finding per slide.',
+      built: lead('Which universities pay off? I took 200 schools and one dataset, analyzed it in a sheet, and turned it into a clear story.') + steps([
         { title: 'Loaded the dataset', desc: '200 universities with admissions, tuition, earnings, and completion data.' },
         { title: 'Asked for recommended computed columns', desc: 'Let the analysis suggest what would sharpen it before building anything.' },
         { title: 'Documented the method', desc: 'Every computed column is explained in a Methodology tab, so the workbook stays auditable.' },
         { title: 'Built two charts in the sheet', desc: 'Live charts tied to the data rather than pasted images.' },
-        { title: 'Surfaced patterns and outliers', desc: 'Reviewed what stood out instead of scanning 200 rows by hand.' }
-      ]),
-      docs: doc('The Dataset', plain([
-              'Sources: College Scorecard, the Nobel Prize API, and the NCAA',
-              'Enriched with state-level earnings, wage premium, and cost-of-living data from the US Census Bureau and the Bureau of Economic Analysis'
-            ])) +
-            doc('The Two Charts', plain([
-              'Cost vs. Payoff scatter, with tracked schools highlighted',
-              'Value Score stacked bar, showing each school\'s gap to the national average as its own labeled segment'
-            ]))
-    },
-    {
-      kicker: 'Presentation', title: 'Data Analysis Presentation',
-      desc: 'Turned the university dataset into a shareable slide deck, one finding per slide.',
-      built: steps([
+        { title: 'Surfaced patterns and outliers', desc: 'Reviewed what stood out instead of scanning 200 rows by hand.' },
         { title: 'Outlined the story first', desc: 'Agreed on one finding per slide before any visual was built.' },
         { title: 'Built the deck with my design skill', desc: 'Used /haileydo-design so the deck matches the rest of my work.' },
         { title: 'Exported and shared it', desc: 'Delivered as PDF, PowerPoint, and HTML from a single source.' }
-      ]),
-      docs: doc('Design Choices', plain([
-              'Same neutral palette and gold accent as my design system',
-              'Extra amber shades used only to distinguish schools on charts',
-              'Thin dividers instead of boxes; only three of six slides carry a chart'
-            ]))
+      ]) + result('A workbook where every computed column is explained, and a six-slide deck with one finding per slide.'),
+      docs: facts([['Data','200 US universities'], ['Sources','College Scorecard, the Nobel Prize API, and the NCAA'], ['Enriched with','State-level earnings, wage premium, and cost-of-living data from the US Census Bureau and the Bureau of Economic Analysis'], ['Charts','Cost vs. Payoff scatter, with tracked schools highlighted; Value Score stacked bar, showing each school\'s gap to the national average as its own labeled segment'], ['Deck design','Same neutral palette and gold accent as my design system; extra amber shades only to tell schools apart; thin dividers instead of boxes; only three of six slides carry a chart'], ['Deliverables','Workbook, plus a deck as PDF, PowerPoint and HTML']])
     },
     {
-      kicker: 'Organization', title: 'File Organization Process',
-      desc: 'A folder structure and naming rule that keeps one live file per deliverable and archives the rest.',
-      built: doc('Folder Tree', `<pre class="tree">ai-builder/
-├── README.md
-├── Claude outputs/
-│   └── portfolio.html
-├── Portfolio website test/
-├── portfolio-archive/
-├── Skill file/
-└── session-3-data/</pre>`) +
-        doc('Organizing Principles', steps([
-          { title: 'One live version, everything else archived', desc: 'Claude outputs holds only the current portfolio; older versions and change notes sit in portfolio-archive.' },
-          { title: 'Group by purpose', desc: 'Skill sources live in Skill file, and each project\'s data has its own folder.' },
-          { title: 'Name files by a written rule', desc: 'New files follow YYYY-MM-DD_project_description_v#, and the README explains every folder.' }
-        ])),
-      docs: doc('Audit Prompt', copyBlock('Audit my ai-builder folder. List every file with its type, size, and last-modified date. Group the files by purpose, flag duplicates and older versions, and propose a structure where the live version of each deliverable sits in one folder and everything else goes to an archive. Name new files YYYY-MM-DD_project_description_v#. Do not move, rename, or delete anything until I approve the plan.'))
+      kicker: 'Knowledge', title: 'Knowledge Wiki and Shared Rulebook',
+      desc: 'A wiki in Google Drive that holds my background and decisions, plus one set of rule files that every scheduled task reads.',
+      built: lead('My background, decisions and rules were scattered across chats and files. The wiki gives every AI tool one place to read.') + steps([
+        { title: 'Scope what it must answer', desc: 'An interview first, before any article was written.' },
+        { title: 'Set a source-wins rule', desc: 'When two notes disagree, the original source decides.' },
+        { title: 'Share the rules', desc: 'Job-scoring and workflow rules live in one set of rule files, so no task keeps its own copy.' }
+      ]) + result('Change a rule once, and every task that reads it follows.'),
+      docs: facts([['Lives in','Google Drive'], ['Holds','Background, decisions and articles with their sources'], ['Used by','My scheduled tasks and AI tools'], ['Status','Complete']]) + doc('Tools', '<div class="tag-row"><span class="vibe-tag">Google Drive</span><span class="vibe-tag">Claude</span><span class="vibe-tag">Markdown</span></div>')
     },
     {
-      kicker: 'Context', title: 'AI Context File',
-      desc: 'A one-page profile any AI tool can read, so I do not have to re-explain who I am in each chat.',
-      built: steps([
-        { title: 'About Me', desc: 'Role, background, core skills, and direction in a short paragraph.' },
-        { title: 'Goals (This Quarter)', desc: 'The outcomes I am working toward now.' },
-        { title: 'How I Like AI to Respond', desc: 'Tone, length, and format.' },
-        { title: 'Rules', desc: 'Standing instructions, such as asking before deleting anything.' },
-        { title: 'Tools, Key Files, and Way of Working', desc: 'Where I work, where files live, and how I track progress.' }
-      ]),
-      docs: doc('Starter Template', copyBlock('# AI Context: [Your Name]\n\n## About Me\n[Role, background, core skills, long-term goal]\n\n## Goals (This Quarter)\n- [Goal 1]\n- [Goal 2]\n\n## How I Like AI to Respond\n- Tone: [ ]\n- Length: [ ]\n- Format: [ ]\n\n## Rules\n1. [Rule]\n2. [Rule]\n\n## Tools I Use Daily\n[Tools]\n\n## Key Files\n[Locations]\n\n## Way of Working\n[How you organize and track work]'))
+      kicker: 'Governance', title: 'Personal AI Policy',
+      desc: 'A written policy for how I use AI in my job search, portfolio and side projects.',
+      built: lead('Using AI for a job search means handling real personal data, so I wrote down the limits before relying on it.') + steps([
+        { title: 'Set four risk levels', desc: 'Each use of AI is placed on a level before I rely on it.' },
+        { title: 'Write a never-list', desc: 'IDs, bank details, passwords and other people\'s private details stay out of AI.' },
+        { title: 'Name a reviewer', desc: 'Every high-risk use has someone who checks the output.' },
+        { title: 'Make one send rule', desc: 'AI drafts and I send. Nothing goes out on my behalf.' }
+      ]) + result('AI drafts. I decide, and I send.'),
+      docs: facts([['Covers','Job search, BA portfolio and a side project'], ['Risk levels','Four'], ['Never into AI','IDs, bank and card details, passwords, other people\'s private details, unreleased company information'], ['Core rule','AI never sends anything for me']])
     },
     {
-      kicker: 'Library', title: 'Skills Library',
-      desc: 'The reusable skills behind my workflows, from design and writing voice to BA readiness checks.',
-      built: steps([
-        { title: 'haileydo-design', desc: 'Applies one design system across my builds.' },
-        { title: 'humanize-writing', desc: 'Removes AI patterns from prose and writes in my voice.' },
-        { title: 'email-manager', desc: 'Triages my inbox and drafts replies for review.' },
-        { title: 'portfolio-update', desc: 'Maintains the live portfolio with my style and copy rules.' },
-        { title: 'ba-artifact', desc: 'Checks a project for written BA structure, or drafts the missing parts.' },
-        { title: 'job-tailor, file-sweep, data-brief', desc: 'Tailors applications, organizes folders, and summarizes datasets.' }
-      ]),
-      docs: doc('Skills-Proposal Prompt', copyBlock('Look back over my recent work and find any multi-step procedure I have done more than once. Propose up to three reusable skills, each with a kebab-case name, a one-sentence trigger description, its steps, and the files it reads. Do not create anything until I approve each proposal.'))
+      kicker: 'Automation', title: 'Folder Organization and Weekly Audit', status: 'Running',
+      desc: 'A naming rule and folder structure, now backed by a Friday audit.',
+      built: lead('Files pile up and old versions hide the live one. A weekly audit keeps folders tidy without deleting anything.') + steps([
+        { title: 'Keep one live version', desc: 'Everything else is archived, and new files follow YYYY-MM-DD_project_description_v#.' },
+        { title: 'Audit every Friday', desc: 'It scans my folders and proposes archive moves.' },
+        { title: 'Never delete', desc: 'Duplicates go to a holding folder that I empty myself.' },
+        { title: 'Catch up when I am offline', desc: 'If my laptop is off on Friday, the audit runs at the next active run.' }
+      ]) + result('The first cleanup moved 21 files into archive folders.'),
+      docs: facts([['Runs','Fridays at 4 pm, with a catch-up'], ['Does','Scans folders and proposes archive moves'], ['Never','Deletes a file'], ['Records','Every move in a log file I can check'], ['Status','Running']])
+    },
+    {
+      kicker: 'Foundation', title: 'AI Toolkit',
+      desc: 'The reusable pieces behind my builds: a design-system skill, a voice guide built from 40 of my sent emails, an AI context file, a skills library and this portfolio site.',
+      built: lead('Every build used to start from zero. These five pieces give each one the same look, voice and context.') + steps([
+        { title: 'Design system skill', desc: 'Applies one visual standard across my builds.' },
+        { title: 'Voice guide', desc: 'An 8-section profile of how I write, from my 40 most recent sent emails.' },
+        { title: 'AI context file', desc: 'A one-page profile any AI tool can read, so I do not re-explain myself.' },
+        { title: 'Skills library', desc: 'Design, writing voice, email, portfolio, BA checks, job tailoring, file sweep and data briefs.' },
+        { title: 'Portfolio website', desc: 'A single self-contained HTML file driven by one data array.' }
+      ]) + result('New builds start with my look, my voice and my context already in place.'),
+      docs: facts([['Design','One visual standard for every build'], ['Voice','Written from 40 real sent emails'], ['Context','One page any AI tool can read'], ['Skills','Reusable procedures I approve one by one']]) + doc('Tools', '<div class="tag-row"><span class="vibe-tag">Claude skills</span><span class="vibe-tag">HTML</span><span class="vibe-tag">CSS</span><span class="vibe-tag">JavaScript</span></div>')
     }
   ];
 
-  const featuredTitles = ['Email Manager Scheduled Task', 'Spreadsheet Analysis', 'Data Analysis Presentation', 'WhatsApp AI Ordering Assistant'];
+  const featuredTitles = ['Shiv: Job Search Assistant', 'WhatsApp AI Ordering Assistant', 'Spreadsheet Analysis and Presentation', 'Knowledge Wiki and Shared Rulebook'];
   const cardHtml = (p, i) => `
     <div class="project-card">
       <div class="project-card-top">
